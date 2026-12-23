@@ -126,7 +126,8 @@ $('pauseSettings').onclick=()=>{ $('pausePanel').classList.add('hidden');showFea
 $('quitBtn').onclick=()=>{paused=false;alive=false;$('pausePanel').classList.add('hidden');$('menu').classList.remove('hidden');$('pauseBtn').hidden=true};
 $('secondBtn').onclick=()=>{lives=1;alive=true;paused=false;secondUsed=true;$('secondPanel').classList.add('hidden');last=performance.now();toast('SECOND CHANCE!');updateHud()};
 $('endRunBtn').onclick=()=>{secondUsed=true;$('secondPanel').classList.add('hidden');finish()};
-\nfunction toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1100)}
+
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1100)}
 function chickenModel(){const g=new THREE.Group();const drum=mesh(new THREE.CapsuleGeometry(.25,.48,5,10),mat(0xd78a34),g,0,.2,0);drum.rotation.z=-.7;const bone=mesh(new THREE.CylinderGeometry(.055,.055,.48,8),white,g,.28,-.17,0);bone.rotation.z=-.65;for(let s of [-1,1])mesh(new THREE.SphereGeometry(.11,8,8),white,g,.43+s*.08,-.31,0);mesh(new THREE.TorusGeometry(.28,.045,8,18),gold,g,0,.25,0);return g}
 function m47Model(){const g=new THREE.Group();mesh(new THREE.BoxGeometry(.72,.16,.19),mat(0x333b40,.5,.7),g,0,.05,0);mesh(new THREE.BoxGeometry(.28,.24,.17),mat(0x252b31,.5,.6),g,-.13,-.13,0);mesh(new THREE.BoxGeometry(.32,.1,.15),gold,g,.38,.06,0);mesh(new THREE.CylinderGeometry(.07,.07,.45,8),mat(0x22272b,.4,.6),g,.2,.05,0).rotation.z=Math.PI/2;g.rotation.y=-.35;return g}
 function obstacleModel(){const g=new THREE.Group();const type=Math.random();
