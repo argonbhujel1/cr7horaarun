@@ -1,12 +1,22 @@
 # CR7HORAA KUDYO
 
-UUCC Studios browser-game prototype landing page. The current repository starter is a lightweight static web build. Planned gameplay includes an original runner character based on the user-provided reference, meme audio supplied/licensed by the user, and an M47-themed arcade collectible granting 10 seconds of obstacle invincibility. The Excel workbook remains the intended data store for the full game backend.
+UUCC Studios browser runner prototype.
+
+## Current character update
+The in-game runner has been changed from the generic placeholder to a CR7HORAA-styled character: curly dark hair, intense meme expression, black button-up outfit, black trousers, white sneakers, and smartwatch detail.
+
+## Current gameplay
+- Three-lane endless runner
+- Keyboard and mobile touch controls
+- Jump and slide
+- Obstacles, score and three lives
+- M47 arcade pickup grants 10 seconds of invincibility
+- Static frontend; no database/backend required to run
+
+## Planned next update
+- Replace the stylized SVG runner with a fully rigged 3D likeness-matched model
+- Add Chicken Dinner collectible and the wider Rawat Run-style game systems
+- Add persistence/backend later; current build runs without a database
 
 ## Deploy
-Static HTML; Vercel can deploy from the repository root with no build command and no output directory.
-
-## Next steps
-- Replace the starter stage with the full Three.js runner.
-- Integrate a rigged likeness-matched character model.
-- Add user-provided/licensed meme audio.
-- Add the Excel-backed API and admin tools.
+Static HTML. Vercel can deploy from the repository root with no build command and no output directory.
