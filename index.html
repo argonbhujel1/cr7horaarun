@@ -99,7 +99,7 @@ for(let s of [-1,1]){const arm=new THREE.Group();torso.add(arm);arm.position.set
 const leg=new THREE.Group();root.add(leg);leg.position.set(s*.27,1.55,0);mesh(new THREE.CapsuleGeometry(.21,.72,4,9),black,leg,0,-.48,0);mesh(new THREE.BoxGeometry(.48,.2,.78),white,leg,0,-1.03,.18);mesh(new THREE.BoxGeometry(.48,.06,.78),mat(0xb7c1cc),leg,0,-1.13,.18);legs.push(leg)}
 root.userData={torso,arms,legs};root.scale.setScalar(.88);return root}
 window.__cr7BootStage='Building runner character';const player=makeCharacter();player.position.set(0,0,2.2);scene.add(player);
-window.__cr7BootStage='Preparing game systems';const lanes=[-2.65,0,2.65];let lane=1,score=0,chicken=0,lives=3,inv=0,alive=false,paused=false,elapsed=0,spawnClock=0,objects=[],last=0,jumpT=0,slideT=0,secondUsed=false,runFinalized=false;
+window.__cr7BootStage='Preparing game systems';const lanes=[-2.65,0,2.65];let lane=1,score=0,chicken=0,lives=3,inv=0,alive=false,paused=false,suspended=false,elapsed=0,spawnClock=0,objects=[],last=0,jumpT=0,slideT=0,secondUsed=false,runFinalized=false;
 const SAVEKEY='cr7horaa-kudyo-save-v2';let save={coins:0,best:0,totalRuns:0,totalChicken:0,selected:0,unlocked:[0],name:'Runner',sound:true,music:false,graphics:'high',claimedDay:'',streak:0,achievements:[],inbox:['Welcome to CR7HORAA KUDYO! Your journey starts now.']};
 try{save={...save,...JSON.parse(localStorage.getItem(SAVEKEY)||'{}')}}catch(e){}
 function persist(){try{localStorage.setItem(SAVEKEY,JSON.stringify(save))}catch(e){}}
@@ -138,7 +138,7 @@ if(a.startsWith('mission-')){toast('MISSION TRACKING ACTIVE');}
 $('pauseBtn').onclick=()=>{if(!alive)return;paused=true;$('pausePanel').classList.remove('hidden');sfx('button')};
 $('resumeBtn').onclick=()=>{paused=false;$('pausePanel').classList.add('hidden');last=performance.now()};
 $('pauseSettings').onclick=()=>{ $('pausePanel').classList.add('hidden');showFeature('settings')};
-$('quitBtn').onclick=()=>{paused=false;alive=false;$('pausePanel').classList.add('hidden');$('menu').classList.remove('hidden');$('pauseBtn').hidden=true};
+$('quitBtn').onclick=()=>{paused=false;alive=false;suspended=true;$('pausePanel').classList.add('hidden');$('menu').classList.remove('hidden');$('pauseBtn').hidden=true;$('start').textContent='CONTINUE RUN ▶'};
 $('secondBtn').onclick=()=>{lives=1;alive=true;paused=false;secondUsed=true;$('secondPanel').classList.add('hidden');last=performance.now();toast('SECOND CHANCE!');updateHud()};
 $('endRunBtn').onclick=()=>{secondUsed=true;$('secondPanel').classList.add('hidden');finish()};
 
@@ -148,9 +148,15 @@ function m47Model(){const g=new THREE.Group();mesh(new THREE.BoxGeometry(.72,.16
 function obstacleModel(){const g=new THREE.Group();const type=Math.random();
 if(type<.2){mesh(new THREE.BoxGeometry(1.45,1.35,1.5),red,g,0,.68,0);mesh(new THREE.BoxGeometry(1.48,.18,1.53),white,g,0,.78,.78)}
 else if(type<.4){mesh(new THREE.BoxGeometry(1.45,1.05,2.1),blue,g,0,.58,0);for(let x of [-.45,.45])mesh(new THREE.BoxGeometry(.45,.35,.03),mat(0xaad6e8,.3),g,x,.77,1.07);for(let x of [-.48,.48])mesh(new THREE.CylinderGeometry(.2,.2,.12,12),mat(0x15191d),g,x,.22,.7).rotation.x=Math.PI/2}
-else if(type<.6){mesh(new THREE.ConeGeometry(.75,1.55,4),gold,g,0,.78,0);mesh(new THREE.CylinderGeometry(.78,.78,.14,12),red,g,0,.08,0)}
-else if(type<.78){mesh(new THREE.BoxGeometry(1.7,.16,.18),red,g,0,1.15,0);for(let x of [-.65,.65])mesh(new THREE.CylinderGeometry(.07,.09,1.15,8),white,g,x,.55,0);mesh(new THREE.BoxGeometry(1.65,.12,.2),white,g,0,.72,0)}
-else if(type<.9){mesh(new THREE.BoxGeometry(1.25,.28,1.4),mat(0x4b4038),g,0,.12,0);mesh(new THREE.BoxGeometry(1.35,.12,1.5),mat(0x1a1c20),g,0,.28,0)}
+else if(type<.57){mesh(new THREE.ConeGeometry(.75,1.55,4),gold,g,0,.78,0);mesh(new THREE.CylinderGeometry(.78,.78,.14,12),red,g,0,.08,0)}
+else if(type<.84){
+ // Large road-works traffic barrier, in the familiar endless-runner style.
+ const beam=mesh(new THREE.BoxGeometry(2.05,.62,.28),red,g,0,1.02,0);
+ for(let i=0;i<5;i++){const stripe=mesh(new THREE.BoxGeometry(.22,.64,.035),white,g,-.82+i*.41,1.02,.16);stripe.rotation.z=-.48}
+ for(let x of [-.78,.78]){mesh(new THREE.BoxGeometry(.18,.72,.2),mat(0xf0e8d4),g,x,.47,0);mesh(new THREE.BoxGeometry(.5,.12,.48),mat(0x353a40),g,x,.08,0)}
+ mesh(new THREE.BoxGeometry(2.12,.08,.32),gold,g,0,1.36,0);
+}
+else if(type<.94){mesh(new THREE.BoxGeometry(1.25,.28,1.4),mat(0x4b4038),g,0,.12,0);mesh(new THREE.BoxGeometry(1.35,.12,1.5),mat(0x1a1c20),g,0,.28,0)}
 else{const body=mesh(new THREE.SphereGeometry(.62,12,9),mat(0x5d4a35),g,0,.72,0);body.scale.set(1.2,.75,.8);mesh(new THREE.SphereGeometry(.3,10,8),mat(0x5d4a35),g,0,1.1,.45);for(let x of [-.4,.4])mesh(new THREE.CylinderGeometry(.09,.1,.65,7),mat(0x3c3026),g,x,.32,0)}
 return g}
 function spawn(){const r=Math.random(),kind=r<.18?'chicken':r<.25?'m47':'obstacle';const group=kind==='chicken'?chickenModel():kind==='m47'?m47Model():obstacleModel();group.position.set(lanes[Math.floor(Math.random()*3)],kind==='obstacle'?0:1.15,-83);group.userData={kind,hit:false,rot:Math.random()*4};scene.add(group);objects.push(group)}
@@ -158,9 +164,9 @@ function updateHud(){$('score').textContent=score;$('chicken').textContent=chick
 function move(d){if(!alive)return;lane=Math.max(0,Math.min(2,lane+d))}
 function jump(){if(alive&&jumpT<=0&&slideT<=0){jumpT=.72;sfx('jump')}}
 function slide(){if(alive&&slideT<=0&&jumpT<=0)slideT=.7}
-function finish(){alive=false;$('pauseBtn').hidden=true;if(!runFinalized){runFinalized=true;save.best=Math.max(save.best,score);save.totalRuns++;save.totalChicken+=chicken;save.coins+=chicken;persist()}$('finalScore').textContent=score;$('finalChicken').textContent=chicken;if(!secondUsed){$('secondPanel').classList.remove('hidden')}else{$('over').classList.remove('hidden')}sfx('hit')}
-function reset(){try{initAudio()}catch(e){}secondUsed=false;runFinalized=false;paused=false;for(const o of objects)scene.remove(o);objects=[];lane=1;score=0;chicken=0;lives=3;inv=0;elapsed=0;spawnClock=0;jumpT=0;slideT=0;player.position.set(0,0,2.2);$('menu').classList.add('hidden');$('over').classList.add('hidden');alive=true;$('pauseBtn').hidden=false;last=performance.now();updateHud()}
-gameReady=true;$('start').disabled=false;$('start').textContent='START RUN ▶';$('start').addEventListener('click',()=>{if(gameReady&&!alive){reset()}});if(window.__cr7StartRequested)reset();$('again').onclick=()=>{sfx('button');reset()};
+function finish(){alive=false;suspended=false;$('pauseBtn').hidden=true;if(!runFinalized){runFinalized=true;save.best=Math.max(save.best,score);save.totalRuns++;save.totalChicken+=chicken;save.coins+=chicken;persist()}$('finalScore').textContent=score;$('finalChicken').textContent=chicken;if(!secondUsed){$('secondPanel').classList.remove('hidden')}else{$('over').classList.remove('hidden')}sfx('hit')}
+function reset(){try{initAudio()}catch(e){}secondUsed=false;runFinalized=false;paused=false;suspended=false;for(const o of objects)scene.remove(o);objects=[];lane=1;score=0;chicken=0;lives=3;inv=0;elapsed=0;spawnClock=0;jumpT=0;slideT=0;player.position.set(0,0,2.2);$('menu').classList.add('hidden');$('over').classList.add('hidden');alive=true;$('pauseBtn').hidden=false;last=performance.now();updateHud()}
+gameReady=true;$('start').disabled=false;$('start').textContent='START RUN ▶';$('start').addEventListener('click',()=>{if(!gameReady||alive)return;if(suspended){suspended=false;alive=true;paused=false;$('menu').classList.add('hidden');$('pauseBtn').hidden=false;$('start').textContent='START RUN ▶';last=performance.now();updateHud();sfx('button');}else{reset()}});if(window.__cr7StartRequested)reset();$('again').onclick=()=>{sfx('button');reset()};
 const keys={ArrowLeft:()=>move(-1),a:()=>move(-1),ArrowRight:()=>move(1),d:()=>move(1),ArrowUp:jump,' ':jump,w:jump,ArrowDown:slide,s:slide};addEventListener('keydown',e=>{if(keys[e.key]){e.preventDefault();keys[e.key]()}});const bind=(id,fn)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();fn()});bind('left',()=>move(-1));bind('right',()=>move(1));bind('jump',jump);bind('slide',slide);
 let sx=0,sy=0;renderer.domElement.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});renderer.domElement.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>35)move(dx>0?1:-1);else if(Math.abs(dy)>30){dy<0?jump():slide()}},{passive:true});
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25))});
