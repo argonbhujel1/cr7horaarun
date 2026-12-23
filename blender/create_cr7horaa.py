@@ -6,6 +6,9 @@ The portrait is loaded as a non-rendering reference image; geometry is an approx
 not a photogrammetry scan or an exact likeness.
 """
 import bpy, math, os, urllib.request, sys
+# Use distro Pillow inside Blender's bundled Python for a tightly cropped real portrait texture.
+if '/usr/lib/python3/dist-packages' not in sys.path: sys.path.append('/usr/lib/python3/dist-packages')
+from PIL import Image
 # Debian Blender uses bundled Python; expose distro site-packages for the GLB exporter.
 if '/usr/lib/python3/dist-packages' not in sys.path:
     sys.path.append('/usr/lib/python3/dist-packages')
@@ -17,6 +20,7 @@ os.makedirs(OUT, exist_ok=True)
 GLB = os.path.join(OUT, "cr7horaa.glb")
 REF_URL = "https://content.sharesansar.com/photos/ranjanaapr24/00or1111/15a2a437-d1e6-4ba0-93bb-009892eff4bd.jpeg"
 REF_FILE = os.path.join(OUT, "cr7horaa_reference.jpg")
+FACE_FILE = os.path.join(OUT, "cr7horaa_face_texture.jpg")
 
 # Clean scene
 bpy.ops.object.select_all(action='SELECT')
@@ -68,6 +72,15 @@ def cube(name, loc, scale, mat, bevel=.08):
         o.modifiers.new("Weighted corner normals","WEIGHTED_NORMAL")
     return o
 
+# Download the public portrait and crop the real face for the in-game head texture.
+if not os.path.exists(REF_FILE):
+    urllib.request.urlretrieve(REF_URL, REF_FILE)
+portrait = Image.open(REF_FILE).convert("RGB")
+# Crop hairline through chin, keeping the full face while excluding most poster graphics.
+w, h = portrait.size
+face_crop = portrait.crop((int(w*.355), int(h*.075), int(w*.665), int(h*.49)))
+face_crop.save(FACE_FILE, quality=95)
+
 # Character faces +Y (Blender front); height about 1.9m.
 parts=[]
 # torso and neck
@@ -98,6 +111,26 @@ for s in (-1,1):
 for i in range(7):
     x=(i-3)*.055
     parts += [capsule("Textured quiff",(x,-.005,2.12),(x-.018,.07,2.22-abs(i-3)*.008),.025,hair)]
+# Photo-real face decal: map the real portrait directly onto the front of the head.
+face_img = bpy.data.images.load(FACE_FILE, check_existing=True)
+face_mat = bpy.data.materials.new("CR7HORAA real portrait face texture")
+face_mat.use_nodes = True
+nodes = face_mat.node_tree.nodes
+bsdf = nodes.get("Principled BSDF")
+tex = nodes.new("ShaderNodeTexImage")
+tex.image = face_img
+tex.interpolation = 'Linear'
+face_mat.node_tree.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+bsdf.inputs["Roughness"].default_value = .88
+face_mat.use_backface_culling = False
+bpy.ops.mesh.primitive_plane_add(size=1, location=(0, .252, 1.91), rotation=(math.radians(90), 0, 0))
+face_decal = bpy.context.object
+face_decal.name = "CR7HORAA | REAL PHOTO FACE"
+face_decal.dimensions = (.405, .505, 0)
+bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+face_decal.data.materials.append(face_mat)
+parts.append(face_decal)
+
 # hoodie front pocket + seams
 parts += [cube("Front pocket",(0,.207,1.13),(.23,.025,.13),black_trim,.025)]
 parts += [cube("Zip seam",(0,.225,1.3),(.012,.015,.35),black_trim,.005)]
