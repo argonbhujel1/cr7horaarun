@@ -2,10 +2,9 @@
 CR7HORAA KUDYO - Blender character generator
 Run with: blender --background --python blender/create_cr7horaa.py
 Creates a stylized, rigged CR7HORAA-inspired runner and exports assets/cr7horaa.glb.
-The portrait is loaded as a non-rendering reference image; geometry is an approximation,
-not a photogrammetry scan or an exact likeness.
+Geometry is a stylized approximation, not a photogrammetry scan or an exact likeness.
 """
-import bpy, math, os, urllib.request, sys
+import bpy, math, os, sys
 # Debian Blender uses bundled Python; expose distro site-packages for the GLB exporter.
 if '/usr/lib/python3/dist-packages' not in sys.path:
     sys.path.append('/usr/lib/python3/dist-packages')
@@ -68,11 +67,6 @@ def cube(name, loc, scale, mat, bevel=.08):
         o.modifiers.new("Weighted corner normals","WEIGHTED_NORMAL")
     return o
 
-# Download the public portrait. Blender's UV map crops the face region directly,
-# avoiding external image libraries and keeping the source photo embedded in the GLB.
-if not os.path.exists(REF_FILE):
-    urllib.request.urlretrieve(REF_URL, REF_FILE)
-
 # Character faces +Y (Blender front); height about 1.9m.
 parts=[]
 # torso and neck
@@ -103,34 +97,6 @@ for s in (-1,1):
 for i in range(7):
     x=(i-3)*.055
     parts += [capsule("Textured quiff",(x,-.005,2.12),(x-.018,.07,2.22-abs(i-3)*.008),.025,hair)]
-# Photo-real face decal: map the real portrait directly onto the front of the head.
-face_img = bpy.data.images.load(REF_FILE, check_existing=True)
-face_mat = bpy.data.materials.new("CR7HORAA real portrait face texture")
-face_mat.use_nodes = True
-nodes = face_mat.node_tree.nodes
-bsdf = nodes.get("Principled BSDF")
-tex = nodes.new("ShaderNodeTexImage")
-tex.image = face_img
-tex.interpolation = 'Linear'
-face_mat.node_tree.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
-bsdf.inputs["Roughness"].default_value = .88
-face_mat.use_backface_culling = False
-bpy.ops.mesh.primitive_plane_add(size=1, location=(0, .252, 1.91), rotation=(math.radians(-90), 0, 0))
-face_decal = bpy.context.object
-face_decal.name = "CR7HORAA | REAL PHOTO FACE"
-face_decal.dimensions = (.405, .505, 0)
-bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-face_decal.data.materials.append(face_mat)
-# Crop the portrait to the head area using UVs (image UV origin is bottom-left).
-uv_layer = face_decal.data.uv_layers.active
-for poly in face_decal.data.polygons:
-    for li in poly.loop_indices:
-        co = face_decal.data.vertices[face_decal.data.loops[li].vertex_index].co
-        u = .355 + (co.x + .5) * (.665 - .355)
-        v = .510 + (co.y + .5) * (.925 - .510)
-        uv_layer.data[li].uv = (u, v)
-parts.append(face_decal)
-
 # hoodie front pocket + seams
 parts += [cube("Front pocket",(0,.207,1.13),(.23,.025,.13),black_trim,.025)]
 parts += [cube("Zip seam",(0,.225,1.3),(.012,.015,.35),black_trim,.005)]
@@ -206,17 +172,7 @@ for action_name, amplitude, speed in [("Idle",.025,1),("Run",.22,2),("Jump",.12,
             pb.keyframe_insert(data_path="rotation_euler",frame=frame,group="spine")
         action.frame_range=(1,25)
 bpy.ops.object.mode_set(mode='OBJECT')
-# Reference portrait: retained in project as an image reference, not applied as a face texture.
-try:
-    if not os.path.exists(REF_FILE):
-        urllib.request.urlretrieve(REF_URL,REF_FILE)
-    img=bpy.data.images.load(REF_FILE, check_existing=True)
-    bpy.ops.object.empty_add(type='IMAGE', location=(0,-.7,1.5))
-    ref=bpy.context.object; ref.name="CR7HORAA portrait reference (non-rendering)"
-    ref.data=img; ref.empty_display_size=1.7; ref.rotation_euler[0]=math.radians(90)
-    ref.hide_render=True; ref.hide_viewport=True
-except Exception as e:
-    print("Portrait reference download skipped:",e)
+# Portrait download intentionally omitted: remote host blocks automated requests.
 
 # Camera/light for optional Blender preview
 bpy.ops.object.light_add(type='AREA', location=(3,-4,5)); bpy.context.object.data.energy=500
