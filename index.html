@@ -20,11 +20,14 @@ document.getElementById('start').addEventListener('click', function () {
 });
 </script>
 <div class="panel hidden" id="over"><div class="box"><div class="sub">RUN COMPLETE</div><h1>GAME OVER</h1><p>Distance score: <b id="finalScore">0</b><br>Chicken Dinner: <b id="finalChicken">0</b></p><button class="cta" id="again">RUN AGAIN ↻</button></div></div>
-<script type="module">
+
 import * as THREE from './three.module.js';
+try {
+window.__cr7BootStage='Three.js imported';
+
 let gameReady=false;
 window.addEventListener('error',e=>{const h=document.querySelector('.hint');if(h)h.textContent='GAME ERROR: '+(e.message||'Startup failed')+' · Reload the page.';});
-const mount=document.querySelector('#game'),$=id=>document.getElementById(id);
+window.__cr7BootStage='Creating 3D scene';const mount=document.querySelector('#game'),$=id=>document.getElementById(id);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x83c5e8);scene.fog=new THREE.Fog(0x83c5e8,32,115);
 const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,180);camera.position.set(0,5.6,10.5);
 let renderer;try{renderer=new THREE.WebGLRenderer({antialias:false,alpha:false,powerPreference:'low-power',stencil:false,depth:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=false;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;mount.appendChild(renderer.domElement)}catch(webglError){console.error('WebGL initialization failed:',webglError);const fallbackCanvas=document.createElement('canvas');fallbackCanvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;';mount.appendChild(fallbackCanvas);renderer={domElement:fallbackCanvas,shadowMap:{enabled:false},setPixelRatio(){},setSize(){},render(){}};document.querySelector('.hint').textContent='3D graphics are unavailable in this browser. Try enabling Safari WebGL or use another browser.';}
@@ -74,7 +77,7 @@ for(let s of [-1,1])for(let i=0;i<12;i++){
  mesh(new THREE.TubeGeometry(curve,12,.018,4,false),wireMat,scene);
 }
 // CR7HORAA 3D character assembled from shaded meshes; separate limbs animate like a runner.
-function makeCharacter(){const root=new THREE.Group();const torso=new THREE.Group();root.add(torso);
+window.__cr7BootStage='Building Nepal roadside';function makeCharacter(){const root=new THREE.Group();const torso=new THREE.Group();root.add(torso);
 mesh(new THREE.CapsuleGeometry(.53,.95,5,10),black,torso,0,2.15,0);
 mesh(new THREE.BoxGeometry(.95,.12,.58),black2,torso,0,2.66,0);
 mesh(new THREE.BoxGeometry(.045,.72,.04),mat(0x424750),torso,0,2.2,.3);
@@ -94,8 +97,8 @@ const arms=[],legs=[];
 for(let s of [-1,1]){const arm=new THREE.Group();torso.add(arm);arm.position.set(s*.59,2.58,0);mesh(new THREE.CapsuleGeometry(.16,.56,4,8),black,arm,0,-.36,0);mesh(new THREE.SphereGeometry(.15,9,8),skinMat,arm,0,-.76,.02);mesh(new THREE.BoxGeometry(.23,.08,.19),mat(0x30343c,.35,.5),arm,s*.02,-.7,.03);arms.push(arm);
 const leg=new THREE.Group();root.add(leg);leg.position.set(s*.27,1.55,0);mesh(new THREE.CapsuleGeometry(.21,.72,4,9),black,leg,0,-.48,0);mesh(new THREE.BoxGeometry(.48,.2,.78),white,leg,0,-1.03,.18);mesh(new THREE.BoxGeometry(.48,.06,.78),mat(0xb7c1cc),leg,0,-1.13,.18);legs.push(leg)}
 root.userData={torso,arms,legs};root.scale.setScalar(.88);return root}
-const player=makeCharacter();player.position.set(0,0,2.2);scene.add(player);
-const lanes=[-2.65,0,2.65];let lane=1,score=0,chicken=0,lives=3,inv=0,alive=false,paused=false,elapsed=0,spawnClock=0,objects=[],last=0,jumpT=0,slideT=0,secondUsed=false,runFinalized=false;
+window.__cr7BootStage='Building runner character';const player=makeCharacter();player.position.set(0,0,2.2);scene.add(player);
+window.__cr7BootStage='Preparing game systems';const lanes=[-2.65,0,2.65];let lane=1,score=0,chicken=0,lives=3,inv=0,alive=false,paused=false,elapsed=0,spawnClock=0,objects=[],last=0,jumpT=0,slideT=0,secondUsed=false,runFinalized=false;
 const SAVEKEY='cr7horaa-kudyo-save-v2';let save={coins:0,best:0,totalRuns:0,totalChicken:0,selected:0,unlocked:[0],name:'Runner',sound:true,music:false,graphics:'high',claimedDay:'',streak:0,achievements:[],inbox:['Welcome to CR7HORAA KUDYO! Your journey starts now.']};
 try{save={...save,...JSON.parse(localStorage.getItem(SAVEKEY)||'{}')}}catch(e){}
 function persist(){try{localStorage.setItem(SAVEKEY,JSON.stringify(save))}catch(e){}}
@@ -171,5 +174,20 @@ if(o.position.z>7){scene.remove(o);objects.splice(objects.indexOf(o),1)}}
 for(const d of dashes){d.position.z+=24*dt;if(d.position.z>8)d.position.z-=126}
 camera.position.x=THREE.MathUtils.damp(camera.position.x,player.position.x*.22,2.2,dt);camera.lookAt(player.position.x*.12,1.25,-5);updateHud()}
 renderer.render(scene,camera)}
-requestAnimationFrame(animate);updateHud();
-</script></body></html>
+requestAnimationFrame(animate);updateHud();window.__cr7BootStage='Game ready';
+} catch (bootError) {
+ console.error('CR7 startup failed:',bootError);
+ window.__cr7BootStage='Startup error';
+ const hint=document.querySelector('.hint');
+ if(hint) hint.textContent='STARTUP ERROR: '+(bootError?.stack||bootError?.message||String(bootError)).slice(0,260);
+ const startButton=document.getElementById('start');
+ if(startButton){startButton.disabled=false;startButton.textContent='RETRY START ▶';}
+}
+
+<script>
+window.__cr7BootStage='Waiting for game module';
+window.addEventListener('error',function(e){var h=document.querySelector('.hint');if(h)h.textContent='SCRIPT ERROR: '+(e.message||'Unknown error')+' ('+(e.filename||'')+':'+(e.lineno||0)+')';});
+window.addEventListener('unhandledrejection',function(e){var h=document.querySelector('.hint');if(h)h.textContent='PROMISE ERROR: '+String(e.reason&&e.reason.message||e.reason).slice(0,260);});
+setTimeout(function(){if(window.__cr7BootStage!=='Game ready'){var h=document.querySelector('.hint');if(h)h.textContent='GAME STARTUP STUCK · Stage: '+(window.__cr7BootStage||'module did not execute')+' · Reload page.';var b=document.getElementById('start');if(b){b.disabled=false;b.textContent='RETRY START ▶';}}},12000);
+</script>
+</body></html>
