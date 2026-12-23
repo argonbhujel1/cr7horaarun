@@ -209,11 +209,19 @@ try:
     elif hasattr(face_mat, "blend_method"):
         face_mat.blend_method = "BLEND"
     # A gently curved face plate sits on the front of the sculpted head.
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=24, location=(0, .235, 1.91))
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=21, y_subdivisions=25, size=1,
+                                    location=(0, .245, 1.91), rotation=(math.radians(-90), 0, 0))
     face_plate = bpy.context.object
     face_plate.name = "CR7HORAA_PhotoFace"
-    face_plate.scale = (.174, .025, .235)
+    face_plate.scale = (.34, .43, 1)
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    for vert in face_plate.data.vertices:
+        # Wrap the photo gently around the head instead of using a flat billboard.
+        vert.co.z = -.68 * vert.co.x * vert.co.x
+    uv_layer = face_plate.data.uv_layers.active
+    if uv_layer:
+        for loop in uv_layer.data:
+            loop.uv.y = 1.0 - loop.uv.y
     face_plate.data.materials.append(face_mat)
     for p in face_plate.data.polygons:
         p.use_smooth = True
