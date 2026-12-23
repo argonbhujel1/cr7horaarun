@@ -86,15 +86,37 @@ mesh(new THREE.BoxGeometry(.95,.12,.58),black2,torso,0,2.66,0);
 mesh(new THREE.BoxGeometry(.045,.72,.04),mat(0x424750),torso,0,2.2,.3);
 for(let y of [2.12,2.32,2.52])mesh(new THREE.SphereGeometry(.035,8,8),gold,torso,.04,y,.33);
 const neck=mesh(new THREE.CylinderGeometry(.19,.2,.28,12),skinMat,torso,0,2.92,0);
-const head=new THREE.Group();torso.add(head);mesh(new THREE.SphereGeometry(.43,20,16),skinMat,head,0,3.36,0);
-mesh(new THREE.SphereGeometry(.45,16,10,0,Math.PI*2,0,Math.PI*.42),black,head,0,3.56,-.005);
-for(let i=0;i<11;i++){const a=(i/10)*Math.PI*1.2-.6;mesh(new THREE.SphereGeometry(.13,8,7),black,head,Math.sin(a)*.37,3.68+Math.cos(a)*.09,.02)}
-// face features point toward camera (+z)
-for(let x of [-.16,.16]){mesh(new THREE.SphereGeometry(.055,10,8),white,head,x,3.39,.385);mesh(new THREE.SphereGeometry(.027,8,8),mat(0x211b19),head,x,3.39,.432);mesh(new THREE.BoxGeometry(.16,.035,.035),black,head,x,3.48,.4)}
-mesh(new THREE.SphereGeometry(.06,8,8),skinMat,head,0,3.28,.42);
-mesh(new THREE.TorusGeometry(.16,.035,6,14,Math.PI),mat(0x421e1c),head,0,3.16,.4).rotation.z=Math.PI;
-mesh(new THREE.BoxGeometry(.23,.045,.025),white,head,0,3.13,.42);
-// The runner travels toward -Z, so the face must point down the road, away from the chase camera.
+const head=new THREE.Group();torso.add(head);// More human-shaped CR7HORAA-inspired head: tapered jaw, cheekbones and chin.
+const face=mesh(new THREE.SphereGeometry(1,32,24),skinMat,head,0,3.37,.015);face.scale.set(.365,.49,.315);
+const jaw=mesh(new THREE.SphereGeometry(1,24,18),skinMat,head,0,3.18,.075);jaw.scale.set(.30,.245,.285);
+for(const s of [-1,1]){
+ const ear=mesh(new THREE.SphereGeometry(.105,14,12),skinMat,head,s*.365,3.37,.005);ear.scale.set(.72,1.15,.62);
+ const cheek=mesh(new THREE.SphereGeometry(1,16,12),skinMat,head,s*.205,3.29,.205);cheek.scale.set(.15,.12,.105);
+}
+// Short dark hairstyle with a defined front hairline and textured top.
+const hair=mesh(new THREE.SphereGeometry(1,24,16),black,head,0,3.67,-.025);hair.scale.set(.38,.245,.32);
+const fringe=mesh(new THREE.SphereGeometry(1,18,12),black,head,0,3.57,.205);fringe.scale.set(.30,.105,.15);
+for(let i=0;i<9;i++){const x=(i-4)*.073;const tuft=mesh(new THREE.SphereGeometry(.075,9,7),black,head,x,3.72+Math.cos(i*.48)*.035,.08);tuft.scale.set(.85,1.05,.8)}
+// Brows, eyes, eyelids and pupils, facing the front (+Z).
+for(const s of [-1,1]){
+ const brow=mesh(new THREE.CapsuleGeometry(.035,.115,3,8),black,head,s*.145,3.49,.292);brow.rotation.z=s*.13;
+ mesh(new THREE.SphereGeometry(.064,14,10),white,head,s*.145,3.405,.294).scale.set(1,.72,.42);
+ mesh(new THREE.SphereGeometry(.031,12,10),mat(0x241a16),head,s*.145,3.405,.322).scale.set(1,1,.5);
+ mesh(new THREE.SphereGeometry(.014,8,8),white,head,s*.153,3.416,.338);
+}
+// Defined nose bridge, tip and nostrils.
+const bridge=mesh(new THREE.CapsuleGeometry(.045,.105,4,9),skinMat,head,0,3.34,.315);bridge.rotation.x=Math.PI/2;
+mesh(new THREE.SphereGeometry(.073,14,10),skinMat,head,0,3.285,.355).scale.set(1,.72,.8);
+for(const s of [-1,1])mesh(new THREE.SphereGeometry(.018,8,7),mat(0x754532),head,s*.045,3.275,.405);
+// Natural lips, smile line and subtle moustache/beard.
+mesh(new THREE.CapsuleGeometry(.022,.095,3,8),mat(0x39211c),head,0,3.205,.302).rotation.z=Math.PI/2;
+mesh(new THREE.SphereGeometry(.045,12,8),mat(0x7c3e34),head,0,3.185,.30).scale.set(1.8,.38,.5);
+for(const s of [-1,1]){
+ const moustache=mesh(new THREE.SphereGeometry(1,12,8),black2,head,s*.065,3.235,.31);moustache.scale.set(.075,.027,.025);
+ const beard=mesh(new THREE.SphereGeometry(1,16,10),black2,head,s*.19,3.115,.20);beard.scale.set(.075,.12,.09);
+}
+const chinBeard=mesh(new THREE.SphereGeometry(1,16,10),black2,head,0,3.075,.23);chinBeard.scale.set(.16,.075,.07);
+// The runner travels toward -Z, so the face points down the road during gameplay.
 head.rotation.y=Math.PI;
 const arms=[],legs=[];
 for(let s of [-1,1]){const arm=new THREE.Group();torso.add(arm);arm.position.set(s*.59,2.58,0);mesh(new THREE.CapsuleGeometry(.16,.56,4,8),black,arm,0,-.36,0);mesh(new THREE.SphereGeometry(.15,9,8),skinMat,arm,0,-.76,.02);mesh(new THREE.BoxGeometry(.23,.08,.19),mat(0x30343c,.35,.5),arm,s*.02,-.7,.03);arms.push(arm);
