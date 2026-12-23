@@ -13,7 +13,9 @@
 <script>
 // Install this before the Three.js module is fetched/evaluated, so an early tap is never lost.
 window.__cr7StartRequested = false;
+window.__cr7GameReady = false;
 document.getElementById('start').addEventListener('click', function () {
+  if (window.__cr7GameReady) return; // Once loaded, let the actual start/continue handler run.
   window.__cr7StartRequested = true;
   this.textContent = 'LOADING 3D RUN…';
   this.disabled = true;
@@ -159,14 +161,14 @@ else if(type<.84){
 else if(type<.94){mesh(new THREE.BoxGeometry(1.25,.28,1.4),mat(0x4b4038),g,0,.12,0);mesh(new THREE.BoxGeometry(1.35,.12,1.5),mat(0x1a1c20),g,0,.28,0)}
 else{const body=mesh(new THREE.SphereGeometry(.62,12,9),mat(0x5d4a35),g,0,.72,0);body.scale.set(1.2,.75,.8);mesh(new THREE.SphereGeometry(.3,10,8),mat(0x5d4a35),g,0,1.1,.45);for(let x of [-.4,.4])mesh(new THREE.CylinderGeometry(.09,.1,.65,7),mat(0x3c3026),g,x,.32,0)}
 return g}
-function spawn(){const r=Math.random(),kind=r<.18?'chicken':r<.25?'m47':'obstacle';const group=kind==='chicken'?chickenModel():kind==='m47'?m47Model():obstacleModel();group.position.set(lanes[Math.floor(Math.random()*3)],kind==='obstacle'?0:1.15,-83);group.userData={kind,hit:false,rot:Math.random()*4};scene.add(group);objects.push(group)}
+function spawn(){const r=Math.random(),kind=r<.07?'chicken':r<.11?'m47':'obstacle';const group=kind==='chicken'?chickenModel():kind==='m47'?m47Model():obstacleModel();group.position.set(lanes[Math.floor(Math.random()*3)],kind==='obstacle'?0:1.15,-83);group.userData={kind,hit:false,rot:Math.random()*4};scene.add(group);objects.push(group)}
 function updateHud(){$('score').textContent=score;$('chicken').textContent=chicken;$('lives').textContent='❤️'.repeat(lives);$('power').textContent=inv>0?'M47 '+inv.toFixed(1)+'s':'M47 — READY'}
 function move(d){if(!alive)return;lane=Math.max(0,Math.min(2,lane+d))}
 function jump(){if(alive&&jumpT<=0&&slideT<=0){jumpT=.72;sfx('jump')}}
 function slide(){if(alive&&slideT<=0&&jumpT<=0)slideT=.7}
 function finish(){alive=false;suspended=false;$('pauseBtn').hidden=true;if(!runFinalized){runFinalized=true;save.best=Math.max(save.best,score);save.totalRuns++;save.totalChicken+=chicken;save.coins+=chicken;persist()}$('finalScore').textContent=score;$('finalChicken').textContent=chicken;if(!secondUsed){$('secondPanel').classList.remove('hidden')}else{$('over').classList.remove('hidden')}sfx('hit')}
 function reset(){try{initAudio()}catch(e){}secondUsed=false;runFinalized=false;paused=false;suspended=false;for(const o of objects)scene.remove(o);objects=[];lane=1;score=0;chicken=0;lives=3;inv=0;elapsed=0;spawnClock=0;jumpT=0;slideT=0;player.position.set(0,0,2.2);$('menu').classList.add('hidden');$('over').classList.add('hidden');alive=true;$('pauseBtn').hidden=false;last=performance.now();updateHud()}
-gameReady=true;$('start').disabled=false;$('start').textContent='START RUN ▶';$('start').addEventListener('click',()=>{if(!gameReady||alive)return;if(suspended){suspended=false;alive=true;paused=false;$('menu').classList.add('hidden');$('pauseBtn').hidden=false;$('start').textContent='START RUN ▶';last=performance.now();updateHud();sfx('button');}else{reset()}});if(window.__cr7StartRequested)reset();$('again').onclick=()=>{sfx('button');reset()};
+gameReady=true;window.__cr7GameReady=true;$('start').disabled=false;$('start').textContent='START RUN ▶';$('start').addEventListener('click',()=>{if(!gameReady||alive)return;if(suspended){suspended=false;alive=true;paused=false;$('menu').classList.add('hidden');$('pauseBtn').hidden=false;$('start').textContent='START RUN ▶';last=performance.now();updateHud();sfx('button');}else{reset()}});if(window.__cr7StartRequested)reset();$('again').onclick=()=>{sfx('button');reset()};
 const keys={ArrowLeft:()=>move(-1),a:()=>move(-1),ArrowRight:()=>move(1),d:()=>move(1),ArrowUp:jump,' ':jump,w:jump,ArrowDown:slide,s:slide};addEventListener('keydown',e=>{if(keys[e.key]){e.preventDefault();keys[e.key]()}});const bind=(id,fn)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();fn()});bind('left',()=>move(-1));bind('right',()=>move(1));bind('jump',jump);bind('slide',slide);
 let sx=0,sy=0;renderer.domElement.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});renderer.domElement.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>35)move(dx>0?1:-1);else if(Math.abs(dy)>30){dy<0?jump():slide()}},{passive:true});
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25))});
