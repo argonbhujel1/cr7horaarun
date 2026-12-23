@@ -26,6 +26,39 @@ function building(x,z){const h=3+Math.random()*8,w=2+Math.random()*2;const b=mes
 for(let side of [-1,1])for(let i=0;i<23;i++)building(side*(8+Math.random()*5),-i*9-8);
 function tree(x,z){const g=new THREE.Group();scene.add(g);mesh(new THREE.CylinderGeometry(.13,.2,1.7,7),mat(0x65452e),g,0,.85,0);mesh(new THREE.SphereGeometry(.9,9,7),mat(0x397a43),g,0,2,0);g.position.set(x,0,z)}
 for(let s of [-1,1])for(let i=0;i<20;i++)tree(s*(6+Math.random()*2),-i*10-4);
+// Nepal-inspired roadside: compact homes, tea shops, Nepali signboards, utility poles and overhead wires.
+const shopWall=mat(0xd6b88e), shopRoof=mat(0x8c3d2e), poleMat=mat(0x554b40), wireMat=mat(0x242a30), signMat=mat(0xf0d56b);
+function nepaliSign(text,x,y,z,w=2.8,h=.55){
+ const cv=document.createElement('canvas');cv.width=768;cv.height=160;const cx=cv.getContext('2d');
+ cx.fillStyle='#173d36';cx.fillRect(0,0,768,160);cx.strokeStyle='#f5d56c';cx.lineWidth=10;cx.strokeRect(7,7,754,146);
+ cx.fillStyle='#fff5d7';cx.font='bold 76px sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(text,384,82);
+ const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
+ const board=mesh(new THREE.BoxGeometry(w,h,.12),mat(0xffffff),scene,x,y,z);board.material=new THREE.MeshStandardMaterial({map:tex,roughness:.7});
+}
+function roadsideShop(x,z,kind=0){
+ const g=new THREE.Group();scene.add(g);g.position.set(x,0,z);
+ const w=kind===0?3.8:3.1,h=kind===0?2.6:2.2;
+ mesh(new THREE.BoxGeometry(w,h,2.8),kind===0?shopWall:mat(0xb7c6b4),g,0,h/2,0);
+ mesh(new THREE.BoxGeometry(w+.35,.18,3.15),shopRoof,g,0,h+.12,0);
+ const door=mesh(new THREE.BoxGeometry(.75,1.65,.08),mat(0x64452f),g,-.95,.83,1.45);
+ mesh(new THREE.BoxGeometry(1.15,.8,.08),mat(0x5e8791,.35),g,.75,1.25,1.45);
+ if(kind===0){mesh(new THREE.BoxGeometry(2.2,.13,.65),mat(0x6d3825),g,0,1.1,1.72);mesh(new THREE.CylinderGeometry(.18,.18,.5,10),gold,g,-.5,.4,1.85);mesh(new THREE.CylinderGeometry(.18,.18,.5,10),gold,g,.3,.4,1.85)}
+ nepaliSign(kind===0?'चिया पसल':'किराना पसल',x,h+.68,z,w*.82,.52);
+}
+for(let s of [-1,1]){
+ for(let i=0;i<8;i++)roadsideShop(s*(9.1+(i%2)*1.4),-i*24-13,i%3===0?0:1);
+ for(let i=0;i<13;i++){
+  const z=-i*17-7,x=s*7.1;
+  const pole=mesh(new THREE.CylinderGeometry(.09,.13,7.2,7),poleMat,scene,x,3.6,z);
+  mesh(new THREE.BoxGeometry(1.5,.12,.12),poleMat,scene,x,6.8,z);
+  for(let dx of [-.55,.0,.55])mesh(new THREE.CylinderGeometry(.035,.035,.35,6),mat(0x39332d),scene,x+dx,6.55,z);
+ }
+}
+// Sagging overhead power lines along both verges.
+for(let s of [-1,1])for(let i=0;i<12;i++){
+ const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(s*7.1,6.8,-i*17-7),new THREE.Vector3(s*7.1,6.15,-i*17-15),new THREE.Vector3(s*7.1,6.8,-i*17-24)]);
+ mesh(new THREE.TubeGeometry(curve,12,.018,4,false),wireMat,scene);
+}
 // CR7HORAA 3D character assembled from shaded meshes; separate limbs animate like a runner.
 function makeCharacter(){const root=new THREE.Group();const torso=new THREE.Group();root.add(torso);
 mesh(new THREE.CapsuleGeometry(.53,.95,5,10),black,torso,0,2.15,0);
@@ -41,6 +74,8 @@ for(let x of [-.16,.16]){mesh(new THREE.SphereGeometry(.055,10,8),white,head,x,3
 mesh(new THREE.SphereGeometry(.06,8,8),skinMat,head,0,3.28,.42);
 mesh(new THREE.TorusGeometry(.16,.035,6,14,Math.PI),mat(0x421e1c),head,0,3.16,.4).rotation.z=Math.PI;
 mesh(new THREE.BoxGeometry(.23,.045,.025),white,head,0,3.13,.42);
+// The runner travels toward -Z, so the face must point down the road, away from the chase camera.
+head.rotation.y=Math.PI;
 const arms=[],legs=[];
 for(let s of [-1,1]){const arm=new THREE.Group();torso.add(arm);arm.position.set(s*.59,2.58,0);mesh(new THREE.CapsuleGeometry(.16,.56,4,8),black,arm,0,-.36,0);mesh(new THREE.SphereGeometry(.15,9,8),skinMat,arm,0,-.76,.02);mesh(new THREE.BoxGeometry(.23,.08,.19),mat(0x30343c,.35,.5),arm,s*.02,-.7,.03);arms.push(arm);
 const leg=new THREE.Group();root.add(leg);leg.position.set(s*.27,1.55,0);mesh(new THREE.CapsuleGeometry(.21,.72,4,9),black,leg,0,-.48,0);mesh(new THREE.BoxGeometry(.48,.2,.78),white,leg,0,-1.03,.18);mesh(new THREE.BoxGeometry(.48,.06,.78),mat(0xb7c1cc),leg,0,-1.13,.18);legs.push(leg)}
