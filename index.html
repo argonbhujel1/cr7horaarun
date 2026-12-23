@@ -1,65 +1,77 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101d30"><title>CR7HORAA KUDYO | UUCC Studios</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#091321"><title>CR7HORAA KUDYO 3D | UUCC Studios</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#091525;color:#fff;font-family:system-ui,Arial;display:grid;place-items:center;padding:16px}main{width:min(980px,100%);padding:22px;border:1px solid #38516a;border-radius:24px;background:linear-gradient(145deg,#18304a,#0b1726);box-shadow:0 22px 70px #0009;text-align:center}small{color:#9bb4ca;letter-spacing:2px}h1{font-size:clamp(42px,8vw,76px);line-height:.9;color:#ffd34e;font-style:italic;margin:12px 0}p{color:#bfd0e1;margin:10px}.hud{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:900;margin:14px 2px 8px;flex-wrap:wrap}.stage{height:min(58vw,430px);min-height:300px;position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(#79b8d8 0 44%,#587a50 44% 100%);isolation:isolate}.mountain{position:absolute;top:12%;font-size:clamp(50px,10vw,100px);opacity:.8}.mountain.left{left:7%}.mountain.right{right:7%}.road{position:absolute;inset:15% 0 0;background:#303947;clip-path:polygon(42% 0,58% 0,88% 100%,12% 100%);z-index:0}.lane-line{position:absolute;top:15%;bottom:0;left:50%;width:4px;background:repeating-linear-gradient(to bottom,#e9e9e9aa 0 28px,transparent 28px 55px);transform:translateX(-50%);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);opacity:.35;animation:roadmove .5s linear infinite}.side-line{position:absolute;top:15%;bottom:0;width:3px;background:#ffffff55;z-index:1}.side-line.a{left:37%}.side-line.b{right:37%}@keyframes roadmove{to{background-position:0 55px}}
-.runner{position:absolute;z-index:5;bottom:9%;left:50%;width:76px;height:112px;transform:translateX(-50%);transition:left .12s;filter:drop-shadow(0 7px 3px #0007)}.runner svg{width:100%;height:100%;overflow:visible}.runner.jumping{animation:jump .55s ease-out}@keyframes jump{0%,100%{translate:0 0}45%{translate:0 -90px}}.runner.sliding{height:65px;bottom:8%;transform:translateX(-50%) rotate(-12deg)}.object{position:absolute;z-index:4;top:0;left:50%;font-size:22px;transform:translate(-50%,-50%);will-change:top,left,font-size;line-height:1}.object.m47{filter:drop-shadow(0 0 12px #ffd34e)}.flash{animation:flash .2s 4}@keyframes flash{50%{opacity:.2}}.overlay{position:absolute;inset:0;display:none;z-index:10;background:#071321bb;align-items:center;justify-content:center;flex-direction:column;gap:12px}.overlay.show{display:flex}.btn{border:0;border-radius:13px;padding:13px 24px;background:#ffca3a;color:#382900;font-size:17px;font-weight:950;cursor:pointer}.controls{display:flex;justify-content:center;gap:12px;margin:10px}.controls button{width:62px;height:48px;border:1px solid #607b96;border-radius:12px;background:#203b56;color:white;font-size:22px;touch-action: none}.hint{font-size:13px;color:#9bb4ca}.muted{font-size:11px;color:#91a9bf;margin-top:12px}
-</style></head><body><main><small>UUCC STUDIOS PRESENTS</small><h1>CR7HORAA<br>KUDYO</h1><p>Run the streets. Dodge the chaos. Find the M47 power-up.</p>
-<div class="hud"><span>⭐ <b id="score">0</b></span><span id="lives">❤️ ❤️ ❤️</span><span id="power">M47: SEARCHING</span></div>
-<div class="stage" id="stage"><div class="mountain left">🏔️</div><div class="mountain right">🏘️</div><div class="road"></div><div class="lane-line"></div><div class="side-line a"></div><div class="side-line b"></div>
-<div class="runner" id="runner" aria-label="CR7HORAA runner">
-<svg viewBox="0 0 120 190" role="img" aria-label="CR7HORAA character in black outfit">
-<defs><linearGradient id="skin" x2="0" y2="1"><stop stop-color="#f2c09c"/><stop offset="1" stop-color="#b96f4d"/></linearGradient><linearGradient id="shoe" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cbd4df"/></linearGradient></defs>
-<ellipse cx="61" cy="181" rx="42" ry="7" fill="#111827" opacity=".5"/>
-<!-- legs and sneakers -->
-<path d="M42 119 Q32 142 28 163 L18 172 Q12 178 18 182 L45 182 Q51 178 48 170 L57 143 L67 124Z" fill="#101318" stroke="#080b10" stroke-width="4"/>
-<path d="M69 119 Q78 140 83 158 L96 166 Q106 171 103 180 L74 181 Q67 178 68 170 L56 143 L53 124Z" fill="#171a20" stroke="#080b10" stroke-width="4"/>
-<path d="M16 169 Q28 165 43 172 L49 180 Q50 186 43 187 L13 186 Q5 182 10 175Z" fill="url(#shoe)" stroke="#657080" stroke-width="3"/>
-<path d="M77 168 Q90 163 102 171 L109 179 Q111 185 103 187 L75 186 Q68 183 72 176Z" fill="url(#shoe)" stroke="#657080" stroke-width="3"/>
-<path d="M17 179 L44 179 M78 179 L105 179" stroke="#aab5c2" stroke-width="2"/>
-<!-- body -->
-<path d="M38 62 Q57 53 77 63 L86 119 Q62 132 33 120Z" fill="#111318" stroke="#05070b" stroke-width="5" stroke-linejoin="round"/>
-<path d="M48 66 L60 78 L72 65" fill="none" stroke="#303640" stroke-width="3"/>
-<path d="M59 78 L57 113" stroke="#343943" stroke-width="2"/>
-<circle cx="58" cy="97" r="2" fill="#aeb5bd"/><circle cx="58" cy="108" r="2" fill="#aeb5bd"/>
-<!-- arms running -->
-<path d="M39 69 Q26 74 20 91 L11 108 Q7 116 15 120 Q23 122 27 113 L46 91Z" fill="#111318" stroke="#05070b" stroke-width="5" stroke-linejoin="round"/>
-<path d="M15 111 Q7 112 8 122 L16 132 Q23 134 27 127 L25 117Z" fill="url(#skin)" stroke="#814c38" stroke-width="3"/>
-<path d="M77 69 Q91 73 97 86 L104 100 Q108 107 101 112 Q94 115 90 107 L72 91Z" fill="#111318" stroke="#05070b" stroke-width="5" stroke-linejoin="round"/>
-<path d="M93 100 Q99 94 107 100 L114 111 Q115 119 107 122 L94 115 Q88 109 93 100Z" fill="url(#skin)" stroke="#814c38" stroke-width="3"/>
-<path d="M87 91 L98 95 L101 105 L89 103Z" fill="#151a22" stroke="#687585" stroke-width="2"/>
-<!-- head -->
-<path d="M38 24 Q39 7 59 7 Q81 7 82 29 L78 53 Q71 66 58 65 Q42 63 37 49Z" fill="url(#skin)" stroke="#633b2d" stroke-width="3"/>
-<!-- curly dark hair -->
-<path d="M36 34 Q29 17 43 11 Q45 3 54 8 Q61 1 68 8 Q79 5 83 18 Q88 26 80 35 L76 24 Q68 19 59 22 Q48 19 40 30Z" fill="#111116" stroke="#08090d" stroke-width="3"/>
-<g fill="#1c1d24"><circle cx="42" cy="14" r="5"/><circle cx="51" cy="9" r="5"/><circle cx="61" cy="9" r="5"/><circle cx="72" cy="13" r="5"/><circle cx="80" cy="21" r="5"/></g>
-<!-- expression -->
-<path d="M43 36 L53 39 M65 39 L76 35" stroke="#30201c" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M44 44 Q49 41 54 45 M65 45 Q70 41 75 43" stroke="#16191d" stroke-width="3" fill="none"/>
-<path d="M48 51 Q59 63 73 50 Q70 65 59 64 Q49 62 48 51Z" fill="#552b28" stroke="#552b28" stroke-width="2"/>
-<path d="M51 52 Q60 56 70 52 L68 57 Q60 60 53 56Z" fill="#fff"/>
-<path d="M58 50 L59 56" stroke="#d4a08a" stroke-width="2"/>
-<!-- brows / moustache -->
-<path d="M44 40 Q50 36 55 40 M65 40 Q71 36 76 39" stroke="#191519" stroke-width="3" fill="none"/>
-<path d="M55 59 Q60 56 64 59" stroke="#2b1716" stroke-width="3" fill="none"/>
-<text x="60" y="105" text-anchor="middle" font-size="12" font-weight="900" fill="#f4f4f5">CR7</text>
-</svg></div>
-<div class="overlay" id="over"><h2 id="overTitle">GAME OVER</h2><div id="finalScore">Score: 0</div><button class="btn" id="again">RUN AGAIN</button></div></div>
-<div class="hint">← → / A D move · Space / ↑ jump · ↓ slide · Auto-run enabled</div><div class="controls"><button id="left">←</button><button id="jump">↑</button><button id="slide">↓</button><button id="right">→</button></div><div class="muted">CR7HORAA KUDYO · UUCC STUDIOS</div></main>
-<script>
-(()=>{const $=id=>document.getElementById(id),stage=$('stage'),runner=$('runner');let lane=1,score=0,scoreFloat=0,lives=3,inv=0,objects=[],last=0,spawn=0,alive=true,jumpUntil=0,slideUntil=0;
-const lanes=[32,50,68],horizon=16,collisionY=83;
-function roadX(ln,y){const p=Math.max(0,Math.min(1,(y-horizon)/(100-horizon)));const half=8+p*30;return 50+([-0.66,0,0.66][ln])*half}
-function hud(){ $('score').textContent=score;$('lives').textContent='❤️ '.repeat(lives);$('power').textContent=inv>0?'M47 INVINCIBLE '+inv.toFixed(1)+'s':'M47: SEARCHING'}
-function place(){runner.style.left=lanes[lane]+'%'}function move(d){if(!alive)return;lane=Math.max(0,Math.min(2,lane+d));place()}
-function actionJump(){if(!alive)return;jumpUntil=performance.now()+620;runner.classList.add('jumping');setTimeout(()=>runner.classList.remove('jumping'),630)}
-function actionSlide(){if(!alive)return;slideUntil=performance.now()+700;runner.classList.add('sliding');setTimeout(()=>runner.classList.remove('sliding'),710)}
-function spawnObject(){const isPower=Math.random()<.12;const types=['🚧','🚗','🪨','🚌','🚕'];const el=document.createElement('div');el.className='object'+(isPower?' m47':'');el.textContent=isPower?'🔫':types[Math.floor(Math.random()*types.length)];const ln=Math.floor(Math.random()*3);stage.appendChild(el);objects.push({el,lane:ln,y:horizon,power:isPower,hit:false})}
-function end(){alive=false;$('overTitle').textContent='GAME OVER';$('finalScore').textContent='Your score: '+score;$('over').classList.add('show')}
-function reset(){objects.forEach(o=>o.el.remove());objects=[];lane=1;score=0;scoreFloat=0;lives=3;inv=0;alive=true;spawn=0;last=performance.now();$('over').classList.remove('show');place();hud()}
-function frame(now){const dt=Math.min((now-last)/1000,.05);last=now;if(alive){scoreFloat+=dt*12;score=Math.floor(scoreFloat);spawn+=dt;inv=Math.max(0,inv-dt);const speed=35+Math.min(score/65,42);if(spawn>Math.max(.52,1.12-score/2300)){spawn=0;spawnObject()}
-for(let i=objects.length-1;i>=0;i--){const o=objects[i];o.y+=speed*dt;const x=roadX(o.lane,o.y);const p=Math.max(0,Math.min(1,(o.y-horizon)/(100-horizon)));o.el.style.top=o.y+'%';o.el.style.left=x+'%';o.el.style.fontSize=(16+p*37)+'px';o.el.style.zIndex=String(3+Math.floor(p*3));
-if(o.y>=collisionY&&!o.hit&&o.lane===lane){o.hit=true;if(o.power){inv=10;scoreFloat+=50;o.el.remove();objects.splice(i,1);continue}else if(inv<=0&&now>jumpUntil&&now>slideUntil){lives--;runner.classList.add('flash');setTimeout(()=>runner.classList.remove('flash'),650);if(lives<=0){o.el.remove();objects.splice(i,1);end();continue}}else if(inv>0){scoreFloat+=25}}
-if(o.y>105){o.el.remove();objects.splice(i,1)}}hud()}requestAnimationFrame(frame)}
-window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')move(-1);if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')move(1);if(e.key===' '||e.key==='ArrowUp'||e.key.toLowerCase()==='w')actionJump();if(e.key==='ArrowDown'||e.key.toLowerCase()==='s')actionSlide()});
-const bind=(id,fn)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();fn()});bind('left',()=>move(-1));bind('right',()=>move(1));bind('jump',actionJump);bind('slide',actionSlide);$('again').onclick=reset;place();hud();last=performance.now();requestAnimationFrame(frame);
-})();</script></body></html>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#081321;color:#fff;font-family:system-ui,Arial}#game{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;touch-action:none}.top{position:fixed;z-index:3;top:env(safe-area-inset-top,10px);left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:12px;pointer-events:none}.brand{font-weight:1000;font-style:italic;letter-spacing:-1px;text-shadow:0 3px 12px #000;font-size:clamp(19px,4vw,30px);color:#ffd34e}.brand small{display:block;font-size:9px;letter-spacing:3px;color:#d8e6f3;font-style:normal}.stats{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.pill{background:#071321cc;border:1px solid #ffffff30;border-radius:12px;padding:8px 11px;font-weight:900;font-size:13px;backdrop-filter:blur(8px)}#power{color:#ffda58}.bottom{position:fixed;z-index:4;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:0;right:0;display:flex;justify-content:center;gap:12px;pointer-events:none}.ctrl{pointer-events:auto;width:60px;height:56px;border:1px solid #ffffff55;border-radius:17px;background:#071321b8;color:white;font-size:24px;font-weight:900;backdrop-filter:blur(8px);touch-action:none;box-shadow:0 5px 18px #0005}.ctrl:active{background:#ffd34e;color:#172033}.hint{position:fixed;bottom:82px;left:0;right:0;text-align:center;color:#ffffffa8;font-size:11px;z-index:3;pointer-events:none}.panel{position:fixed;z-index:8;inset:0;background:linear-gradient(130deg,#06101ddd,#0b2135dd);display:flex;align-items:center;justify-content:center;padding:20px}.panel.hidden{display:none}.box{width:min(460px,100%);text-align:center;border:1px solid #ffffff32;border-radius:26px;padding:28px 22px;background:linear-gradient(145deg,#18324bdf,#071321ed);box-shadow:0 24px 80px #0009}.box h1{font-size:clamp(38px,10vw,64px);line-height:.85;margin:8px 0 15px;color:#ffd34e;font-style:italic}.box p{color:#c1d2e2;line-height:1.5}.cta{border:0;border-radius:14px;background:#ffd34e;color:#302407;padding:15px 27px;font-weight:1000;font-size:17px;margin-top:12px}.sub{font-size:11px;color:#91a9bf;letter-spacing:2px}.toast{position:fixed;z-index:6;top:85px;left:50%;transform:translateX(-50%);background:#071321dd;border:1px solid #ffd34e88;padding:10px 17px;border-radius:14px;font-weight:900;opacity:0;transition:opacity .2s;pointer-events:none}.toast.show{opacity:1}@media(min-width:800px){.ctrl{width:66px;height:60px}}
+</style></head><body><div id="game"></div>
+<div class="top"><div class="brand">CR7HORAA KUDYO<small>UUCC STUDIOS · 3D RUNNER</small></div><div class="stats"><div class="pill">🏆 <span id="score">0</span></div><div class="pill">🍗 <span id="chicken">0</span></div><div class="pill" id="lives">❤️❤️❤️</div><div class="pill" id="power">M47 — READY</div></div></div>
+<div class="hint">← → move · SPACE jump · ↓ slide · Swipe on mobile</div><div class="bottom"><button class="ctrl" id="left">◀</button><button class="ctrl" id="jump">▲</button><button class="ctrl" id="slide">▼</button><button class="ctrl" id="right">▶</button></div>
+<div class="toast" id="toast"></div>
+<div class="panel" id="menu"><div class="box"><div class="sub">WELCOME TO THE RUN</div><h1>CR7HORAA<br>KUDYO</h1><p>Run through the 3D streets, collect Chicken Dinner and dodge the madness. Find the M47 power-up for 10 seconds of invincibility.</p><button class="cta" id="start">START RUN ▶</button><p class="sub">FULL 3D · NO LOGIN · NO DATABASE</p></div></div>
+<div class="panel hidden" id="over"><div class="box"><div class="sub">RUN COMPLETE</div><h1>GAME OVER</h1><p>Distance score: <b id="finalScore">0</b><br>Chicken Dinner: <b id="finalChicken">0</b></p><button class="cta" id="again">RUN AGAIN ↻</button></div></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const mount=document.querySelector('#game'),$=id=>document.getElementById(id);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x83c5e8);scene.fog=new THREE.Fog(0x83c5e8,32,115);
+const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,180);camera.position.set(0,5.6,10.5);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;mount.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xdff4ff,0x45502d,2.1));const sun=new THREE.DirectionalLight(0xffedce,3.1);sun.position.set(-9,17,7);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+const mat=(c,rough=.8,metal=0)=>new THREE.MeshStandardMaterial({color:c,roughness:rough,metalness:metal});
+const roadMat=mat(0x303a48),lineMat=mat(0xf4e7bf),grassMat=mat(0x4c8150),skinMat=mat(0xb97853),black=mat(0x101318),black2=mat(0x20252d),white=mat(0xf4f4ed),gold=mat(0xffc928,.35,.35),red=mat(0xc83b32),blue=mat(0x315e84);
+function mesh(g,m,parent,x=0,y=0,z=0){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+const floor=mesh(new THREE.PlaneGeometry(220,220),grassMat,scene,0,-.12,-45);floor.rotation.x=-Math.PI/2;
+const road=mesh(new THREE.PlaneGeometry(10,180),roadMat,scene,0,-.04,-52);road.rotation.x=-Math.PI/2;
+for(let x of [-3.33,0,3.33]){const stripe=mesh(new THREE.BoxGeometry(.055,.025,180),lineMat,scene,x,.005,-52);stripe.material=mat(0xe5dfc8,.9)}
+const dashMat=mat(0xe9e8d8);const dashes=[];for(let lane of [-1.66,1.66])for(let i=0;i<18;i++)dashes.push(mesh(new THREE.BoxGeometry(.07,.03,2.3),dashMat,scene,lane,.02,-i*7));
+function building(x,z){const h=3+Math.random()*8,w=2+Math.random()*2;const b=mesh(new THREE.BoxGeometry(w,h,3),[mat(0xc3a88c),mat(0xd4c4a9),mat(0x8799a9),mat(0xb4b8ad)][Math.floor(Math.random()*4)],scene,x,h/2-.1,z);for(let y=1;y<h-1;y+=1.45)for(let xx=-w/2+.45;xx<w/2;xx+=.85)mesh(new THREE.BoxGeometry(.35,.48,.04),mat(0x314b5d,.35),b,xx,y,1.52)}
+for(let side of [-1,1])for(let i=0;i<23;i++)building(side*(8+Math.random()*5),-i*9-8);
+function tree(x,z){const g=new THREE.Group();scene.add(g);mesh(new THREE.CylinderGeometry(.13,.2,1.7,7),mat(0x65452e),g,0,.85,0);mesh(new THREE.SphereGeometry(.9,9,7),mat(0x397a43),g,0,2,0);g.position.set(x,0,z)}
+for(let s of [-1,1])for(let i=0;i<20;i++)tree(s*(6+Math.random()*2),-i*10-4);
+// CR7HORAA 3D character assembled from shaded meshes; separate limbs animate like a runner.
+function makeCharacter(){const root=new THREE.Group();const torso=new THREE.Group();root.add(torso);
+mesh(new THREE.CapsuleGeometry(.53,.95,5,10),black,torso,0,2.15,0);
+mesh(new THREE.BoxGeometry(.95,.12,.58),black2,torso,0,2.66,0);
+mesh(new THREE.BoxGeometry(.045,.72,.04),mat(0x424750),torso,0,2.2,.3);
+for(let y of [2.12,2.32,2.52])mesh(new THREE.SphereGeometry(.035,8,8),gold,torso,.04,y,.33);
+const neck=mesh(new THREE.CylinderGeometry(.19,.2,.28,12),skinMat,torso,0,2.92,0);
+const head=new THREE.Group();torso.add(head);mesh(new THREE.SphereGeometry(.43,20,16),skinMat,head,0,3.36,0);
+mesh(new THREE.SphereGeometry(.45,16,10,0,Math.PI*2,0,Math.PI*.42),black,head,0,3.56,-.005);
+for(let i=0;i<11;i++){const a=(i/10)*Math.PI*1.2-.6;mesh(new THREE.SphereGeometry(.13,8,7),black,head,Math.sin(a)*.37,3.68+Math.cos(a)*.09,.02)}
+// face features point toward camera (+z)
+for(let x of [-.16,.16]){mesh(new THREE.SphereGeometry(.055,10,8),white,head,x,3.39,.385);mesh(new THREE.SphereGeometry(.027,8,8),mat(0x211b19),head,x,3.39,.432);mesh(new THREE.BoxGeometry(.16,.035,.035),black,head,x,3.48,.4)}
+mesh(new THREE.SphereGeometry(.06,8,8),skinMat,head,0,3.28,.42);
+mesh(new THREE.TorusGeometry(.16,.035,6,14,Math.PI),mat(0x421e1c),head,0,3.16,.4).rotation.z=Math.PI;
+mesh(new THREE.BoxGeometry(.23,.045,.025),white,head,0,3.13,.42);
+const arms=[],legs=[];
+for(let s of [-1,1]){const arm=new THREE.Group();torso.add(arm);arm.position.set(s*.59,2.58,0);mesh(new THREE.CapsuleGeometry(.16,.56,4,8),black,arm,0,-.36,0);mesh(new THREE.SphereGeometry(.15,9,8),skinMat,arm,0,-.76,.02);mesh(new THREE.BoxGeometry(.23,.08,.19),mat(0x30343c,.35,.5),arm,s*.02,-.7,.03);arms.push(arm);
+const leg=new THREE.Group();root.add(leg);leg.position.set(s*.27,1.55,0);mesh(new THREE.CapsuleGeometry(.21,.72,4,9),black,leg,0,-.48,0);mesh(new THREE.BoxGeometry(.48,.2,.78),white,leg,0,-1.03,.18);mesh(new THREE.BoxGeometry(.48,.06,.78),mat(0xb7c1cc),leg,0,-1.13,.18);legs.push(leg)}
+root.userData={torso,arms,legs};root.scale.setScalar(.88);return root}
+const player=makeCharacter();player.position.set(0,0,2.2);scene.add(player);
+const lanes=[-2.65,0,2.65];let lane=1,score=0,chicken=0,lives=3,inv=0,alive=false,elapsed=0,spawnClock=0,objects=[],last=0,jumpT=0,slideT=0;
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1100)}
+function chickenModel(){const g=new THREE.Group();const drum=mesh(new THREE.CapsuleGeometry(.25,.48,5,10),mat(0xd78a34),g,0,.2,0);drum.rotation.z=-.7;const bone=mesh(new THREE.CylinderGeometry(.055,.055,.48,8),white,g,.28,-.17,0);bone.rotation.z=-.65;for(let s of [-1,1])mesh(new THREE.SphereGeometry(.11,8,8),white,g,.43+s*.08,-.31,0);mesh(new THREE.TorusGeometry(.28,.045,8,18),gold,g,0,.25,0);return g}
+function m47Model(){const g=new THREE.Group();mesh(new THREE.BoxGeometry(.72,.16,.19),mat(0x333b40,.5,.7),g,0,.05,0);mesh(new THREE.BoxGeometry(.28,.24,.17),mat(0x252b31,.5,.6),g,-.13,-.13,0);mesh(new THREE.BoxGeometry(.32,.1,.15),gold,g,.38,.06,0);mesh(new THREE.CylinderGeometry(.07,.07,.45,8),mat(0x22272b,.4,.6),g,.2,.05,0).rotation.z=Math.PI/2;g.rotation.y=-.35;return g}
+function obstacleModel(){const g=new THREE.Group();const type=Math.random();if(type<.34){mesh(new THREE.BoxGeometry(1.45,1.35,1.5),red,g,0,.68,0);mesh(new THREE.BoxGeometry(1.48,.18,1.53),white,g,0,.78,.78)}else if(type<.67){mesh(new THREE.BoxGeometry(1.45,1.05,2.1),blue,g,0,.58,0);for(let x of [-.45,.45])mesh(new THREE.BoxGeometry(.45,.35,.03),mat(0xaad6e8,.3),g,x,.77,1.07);for(let x of [-.48,.48])mesh(new THREE.CylinderGeometry(.2,.2,.12,12),mat(0x15191d),g,x,.22,.7).rotation.x=Math.PI/2}else{mesh(new THREE.ConeGeometry(.75,1.55,4),gold,g,0,.78,0);mesh(new THREE.CylinderGeometry(.78,.78,.14,12),red,g,0,.08,0)}return g}
+function spawn(){const r=Math.random(),kind=r<.18?'chicken':r<.25?'m47':'obstacle';const group=kind==='chicken'?chickenModel():kind==='m47'?m47Model():obstacleModel();group.position.set(lanes[Math.floor(Math.random()*3)],kind==='obstacle'?0:1.15,-83);group.userData={kind,hit:false,rot:Math.random()*4};scene.add(group);objects.push(group)}
+function updateHud(){$('score').textContent=score;$('chicken').textContent=chicken;$('lives').textContent='❤️'.repeat(lives);$('power').textContent=inv>0?'M47 '+inv.toFixed(1)+'s':'M47 — READY'}
+function move(d){if(!alive)return;lane=Math.max(0,Math.min(2,lane+d))}
+function jump(){if(alive&&jumpT<=0&&slideT<=0)jumpT=.72}
+function slide(){if(alive&&slideT<=0&&jumpT<=0)slideT=.7}
+function finish(){alive=false;$('finalScore').textContent=score;$('finalChicken').textContent=chicken;$('over').classList.remove('hidden')}
+function reset(){for(const o of objects)scene.remove(o);objects=[];lane=1;score=0;chicken=0;lives=3;inv=0;elapsed=0;spawnClock=0;jumpT=0;slideT=0;player.position.set(0,0,2.2);$('menu').classList.add('hidden');$('over').classList.add('hidden');alive=true;last=performance.now();updateHud()}
+$('start').onclick=reset;$('again').onclick=reset;
+const keys={ArrowLeft:()=>move(-1),a:()=>move(-1),ArrowRight:()=>move(1),d:()=>move(1),ArrowUp:jump,' ':jump,w:jump,ArrowDown:slide,s:slide};addEventListener('keydown',e=>{if(keys[e.key]){e.preventDefault();keys[e.key]()}});const bind=(id,fn)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();fn()});bind('left',()=>move(-1));bind('right',()=>move(1));bind('jump',jump);bind('slide',slide);
+let sx=0,sy=0;renderer.domElement.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});renderer.domElement.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>35)move(dx>0?1:-1);else if(Math.abs(dy)>30){dy<0?jump():slide()}},{passive:true});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.8))});
+const clock=new THREE.Clock();
+function animate(now){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.045);if(alive){elapsed+=dt;score=Math.floor(elapsed*10);inv=Math.max(0,inv-dt);spawnClock+=dt;if(spawnClock>Math.max(.48,1.15-elapsed*.006)){spawnClock=0;spawn()}
+const targetX=lanes[lane];player.position.x=THREE.MathUtils.damp(player.position.x,targetX,12,dt);
+const ud=player.userData;const run=elapsed*13;ud.legs[0].rotation.x=Math.sin(run)*.72;ud.legs[1].rotation.x=-Math.sin(run)*.72;ud.arms[0].rotation.x=-Math.sin(run)*.62;ud.arms[1].rotation.x=Math.sin(run)*.62;ud.torso.rotation.z=Math.sin(run*.5)*.035;
+if(jumpT>0){jumpT-=dt;player.position.y=Math.sin((.72-jumpT)/.72*Math.PI)*1.8}else if(slideT>0){slideT-=dt;ud.torso.rotation.x=.8;player.position.y=0}else{player.position.y=0;ud.torso.rotation.x=0}
+for(const o of [...objects]){o.position.z+= (19+Math.min(elapsed*.23,18))*dt;if(o.userData.kind==='chicken'||o.userData.kind==='m47'){o.rotation.y+=dt*2;o.position.y=1.1+Math.sin(now*.004+o.userData.rot)*.13}
+if(o.position.z>1.3&&!o.userData.hit&&Math.abs(o.position.x-player.position.x)<1.15){o.userData.hit=true;if(o.userData.kind==='chicken'){chicken++;toast('🍗 CHICKEN DINNER +1')}else if(o.userData.kind==='m47'){inv=10;toast('M47 ACTIVATED · 10 SECONDS!')}else if(inv<=0&&player.position.y<.75&&slideT<=0){lives--;toast('HIT!');if(lives<=0)finish()}else if(inv>0){toast('INVINCIBLE!')}}
+if(o.position.z>7){scene.remove(o);objects.splice(objects.indexOf(o),1)}}
+for(const d of dashes){d.position.z+=24*dt;if(d.position.z>8)d.position.z-=126}
+camera.position.x=THREE.MathUtils.damp(camera.position.x,player.position.x*.22,2.2,dt);camera.lookAt(player.position.x*.12,1.25,-5);updateHud()}
+renderer.render(scene,camera)}
+requestAnimationFrame(animate);updateHud();
+</script></body></html>
