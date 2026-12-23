@@ -5,7 +5,10 @@ Creates a stylized, rigged CR7HORAA-inspired runner and exports assets/cr7horaa.
 The portrait is loaded as a non-rendering reference image; geometry is an approximation,
 not a photogrammetry scan or an exact likeness.
 """
-import bpy, math, os, urllib.request
+import bpy, math, os, urllib.request, sys
+# Debian Blender uses bundled Python; expose distro site-packages for the GLB exporter.
+if '/usr/lib/python3/dist-packages' not in sys.path:
+    sys.path.append('/usr/lib/python3/dist-packages')
 from mathutils import Vector
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
