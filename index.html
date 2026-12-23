@@ -13,6 +13,9 @@
 <div class="panel hidden" id="over"><div class="box"><div class="sub">RUN COMPLETE</div><h1>GAME OVER</h1><p>Distance score: <b id="finalScore">0</b><br>Chicken Dinner: <b id="finalChicken">0</b></p><button class="cta" id="again">RUN AGAIN ↻</button></div></div>
 <script type="module">
 import * as THREE from './three.module.js';
+let gameReady=false,startRequested=false;
+document.getElementById('start').addEventListener('click',()=>{startRequested=true;if(gameReady)reset();});
+window.addEventListener('error',e=>{const h=document.querySelector('.hint');if(h)h.textContent='GAME ERROR: '+(e.message||'Startup failed')+' · Reload the page.';});
 const mount=document.querySelector('#game'),$=id=>document.getElementById(id);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x83c5e8);scene.fog=new THREE.Fog(0x83c5e8,32,115);
 const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,180);camera.position.set(0,5.6,10.5);
@@ -145,7 +148,7 @@ function jump(){if(alive&&jumpT<=0&&slideT<=0){jumpT=.72;sfx('jump')}}
 function slide(){if(alive&&slideT<=0&&jumpT<=0)slideT=.7}
 function finish(){alive=false;$('pauseBtn').hidden=true;if(!runFinalized){runFinalized=true;save.best=Math.max(save.best,score);save.totalRuns++;save.totalChicken+=chicken;save.coins+=chicken;persist()}$('finalScore').textContent=score;$('finalChicken').textContent=chicken;if(!secondUsed){$('secondPanel').classList.remove('hidden')}else{$('over').classList.remove('hidden')}sfx('hit')}
 function reset(){try{initAudio()}catch(e){}secondUsed=false;runFinalized=false;paused=false;for(const o of objects)scene.remove(o);objects=[];lane=1;score=0;chicken=0;lives=3;inv=0;elapsed=0;spawnClock=0;jumpT=0;slideT=0;player.position.set(0,0,2.2);$('menu').classList.add('hidden');$('over').classList.add('hidden');alive=true;$('pauseBtn').hidden=false;last=performance.now();updateHud()}
-$('start').onclick=()=>{sfx('button');reset()};$('again').onclick=()=>{sfx('button');reset()};
+gameReady=true;if(startRequested)reset();$('again').onclick=()=>{sfx('button');reset()};
 const keys={ArrowLeft:()=>move(-1),a:()=>move(-1),ArrowRight:()=>move(1),d:()=>move(1),ArrowUp:jump,' ':jump,w:jump,ArrowDown:slide,s:slide};addEventListener('keydown',e=>{if(keys[e.key]){e.preventDefault();keys[e.key]()}});const bind=(id,fn)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();fn()});bind('left',()=>move(-1));bind('right',()=>move(1));bind('jump',jump);bind('slide',slide);
 let sx=0,sy=0;renderer.domElement.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});renderer.domElement.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>35)move(dx>0?1:-1);else if(Math.abs(dy)>30){dy<0?jump():slide()}},{passive:true});
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25))});
