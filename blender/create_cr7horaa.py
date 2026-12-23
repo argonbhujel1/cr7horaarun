@@ -172,7 +172,56 @@ for action_name, amplitude, speed in [("Idle",.025,1),("Run",.22,2),("Jump",.12,
             pb.keyframe_insert(data_path="rotation_euler",frame=frame,group="spine")
         action.frame_range=(1,25)
 bpy.ops.object.mode_set(mode='OBJECT')
-# Portrait download intentionally omitted: remote host blocks automated requests.
+# Build a recognizable face texture from a published CR7 Horaa portrait.
+# The original portrait URL used earlier blocks automated downloads; this published
+# Onlinekhabar image is accessible from GitHub Actions.
+try:
+    import urllib.request
+    from PIL import Image, ImageDraw, ImageFilter
+    portrait_url = "https://english.onlinekhabar.com/wp-content/uploads/2022/08/CR7-Horaa.jpg"
+    portrait_path = os.path.join(OUT, "cr7horaa_portrait_source.jpg")
+    req = urllib.request.Request(portrait_url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=25) as response, open(portrait_path, "wb") as target:
+        target.write(response.read())
+    src = Image.open(portrait_path).convert("RGBA")
+    # Crop tightly around Sanjan's visible face, hairline and jaw from the 3/4 portrait.
+    crop = src.crop((220, 75, 490, 395)).resize((512, 640), Image.Resampling.LANCZOS)
+    alpha = Image.new("L", crop.size, 0)
+    draw = ImageDraw.Draw(alpha)
+    draw.ellipse((24, 8, 490, 632), fill=255)
+    alpha = alpha.filter(ImageFilter.GaussianBlur(5))
+    crop.putalpha(alpha)
+    face_path = os.path.join(OUT, "cr7horaa_face_texture.png")
+    crop.save(face_path)
+    face_img = bpy.data.images.load(face_path, check_existing=True)
+    face_img.pack()
+    face_mat = bpy.data.materials.new("CR7HORAA | photographic face texture")
+    face_mat.use_nodes = True
+    nodes = face_mat.node_tree.nodes
+    bsdf = nodes.get("Principled BSDF")
+    tex = nodes.new("ShaderNodeTexImage")
+    tex.image = face_img
+    face_mat.node_tree.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    if "Alpha" in bsdf.inputs:
+        face_mat.node_tree.links.new(tex.outputs["Alpha"], bsdf.inputs["Alpha"])
+    if hasattr(face_mat, "surface_render_method"):
+        face_mat.surface_render_method = "DITHERED"
+    elif hasattr(face_mat, "blend_method"):
+        face_mat.blend_method = "BLEND"
+    # A gently curved face plate sits on the front of the sculpted head.
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=24, location=(0, .235, 1.91))
+    face_plate = bpy.context.object
+    face_plate.name = "CR7HORAA_PhotoFace"
+    face_plate.scale = (.174, .025, .235)
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    face_plate.data.materials.append(face_mat)
+    for p in face_plate.data.polygons:
+        p.use_smooth = True
+    parts.append(face_plate)
+    print("Applied CR7HORAA photographic face texture")
+except Exception as exc:
+    print("Portrait texture unavailable; retaining sculpted face:", repr(exc))
+
 
 # Camera/light for optional Blender preview
 bpy.ops.object.light_add(type='AREA', location=(3,-4,5)); bpy.context.object.data.energy=500
