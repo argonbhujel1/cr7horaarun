@@ -192,3 +192,5 @@ body.select_set(True); rig.select_set(True); bpy.context.view_layer.objects.acti
 bpy.ops.export_scene.gltf(filepath=GLB, export_format='GLB', use_selection=True,
                           export_apply=False, export_animations=True, export_skins=True)
 print("Exported:",GLB)
+
+# Build trigger: generate the first Blender GLB from GitHub Actions.
