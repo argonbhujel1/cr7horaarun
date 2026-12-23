@@ -1,0 +1,29 @@
+name: Build CR7HORAA Blender model
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'blender/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+      - name: Generate rigged GLB
+        run: |
+          blender --background --python blender/create_cr7horaa.py
+          test -s assets/cr7horaa.glb
+      - name: Commit generated model
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/cr7horaa.glb assets/cr7horaa_reference.jpg || true
+          git diff --cached --quiet || (git commit -m "Generate CR7HORAA Blender GLB character" && git push)
