@@ -137,6 +137,9 @@ bpy.ops.object.select_all(action='DESELECT')
 for o in parts:o.select_set(True)
 bpy.context.view_layer.objects.active=parts[0]; bpy.ops.object.join()
 body=bpy.context.object; body.name="CR7HORAA_Runner_Mesh"
+# Put the joined mesh origin at world zero so bone weights use world-space character heights.
+bpy.context.scene.cursor.location=(0,0,0)
+bpy.ops.object.origin_set(type="ORIGIN_CURSOR", center="MEDIAN")
 # smooth normals and lightweight geometry
 for p in body.data.polygons:p.use_smooth=True
 for name in [b.name for b in arm_data.bones]:
