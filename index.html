@@ -21,6 +21,7 @@ document.getElementById('start').addEventListener('click', function () {
 </script>
 <div class="panel hidden" id="over"><div class="box"><div class="sub">RUN COMPLETE</div><h1>GAME OVER</h1><p>Distance score: <b id="finalScore">0</b><br>Chicken Dinner: <b id="finalChicken">0</b></p><button class="cta" id="again">RUN AGAIN ↻</button></div></div>
 
+<script type="module">
 import * as THREE from './three.module.js';
 try {
 window.__cr7BootStage='Three.js imported';
@@ -183,6 +184,7 @@ requestAnimationFrame(animate);updateHud();window.__cr7BootStage='Game ready';
  const startButton=document.getElementById('start');
  if(startButton){startButton.disabled=false;startButton.textContent='RETRY START ▶';}
 }
+</script>
 
 <script>
 window.__cr7BootStage='Waiting for game module';
