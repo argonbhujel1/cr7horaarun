@@ -87,33 +87,37 @@ mesh(new THREE.BoxGeometry(.045,.72,.04),mat(0x424750),torso,0,2.2,.3);
 for(let y of [2.12,2.32,2.52])mesh(new THREE.SphereGeometry(.035,8,8),gold,torso,.04,y,.33);
 const neck=mesh(new THREE.CylinderGeometry(.19,.2,.28,12),skinMat,torso,0,2.92,0);
 const head=new THREE.Group();torso.add(head);// More human-shaped CR7HORAA-inspired head: tapered jaw, cheekbones and chin.
-const face=mesh(new THREE.SphereGeometry(1,32,24),skinMat,head,0,3.37,.015);face.scale.set(.365,.49,.315);
-const jaw=mesh(new THREE.SphereGeometry(1,24,18),skinMat,head,0,3.18,.075);jaw.scale.set(.30,.245,.285);
+const face=mesh(new THREE.SphereGeometry(1,40,30),skinMat,head,0,3.365,.015);face.scale.set(.405,.485,.33);
+const jaw=mesh(new THREE.SphereGeometry(1,32,22),skinMat,head,0,3.18,.075);jaw.scale.set(.335,.255,.295);
+const lowerFace=mesh(new THREE.SphereGeometry(1,24,18),skinMat,head,0,3.105,.11);lowerFace.scale.set(.255,.145,.245);
 for(const s of [-1,1]){
  const ear=mesh(new THREE.SphereGeometry(.105,14,12),skinMat,head,s*.365,3.37,.005);ear.scale.set(.72,1.15,.62);
- const cheek=mesh(new THREE.SphereGeometry(1,16,12),skinMat,head,s*.205,3.29,.205);cheek.scale.set(.15,.12,.105);
+ const cheek=mesh(new THREE.SphereGeometry(1,20,14),skinMat,head,s*.235,3.285,.205);cheek.scale.set(.17,.135,.115);
+ const fade=mesh(new THREE.SphereGeometry(1,18,12),black2,head,s*.315,3.59,-.015);fade.scale.set(.095,.19,.275);
 }
 // Short dark hairstyle with a defined front hairline and textured top.
-const hair=mesh(new THREE.SphereGeometry(1,24,16),black,head,0,3.67,-.025);hair.scale.set(.38,.245,.32);
-const fringe=mesh(new THREE.SphereGeometry(1,18,12),black,head,0,3.57,.205);fringe.scale.set(.30,.105,.15);
-for(let i=0;i<9;i++){const x=(i-4)*.073;const tuft=mesh(new THREE.SphereGeometry(.075,9,7),black,head,x,3.72+Math.cos(i*.48)*.035,.08);tuft.scale.set(.85,1.05,.8)}
+const hair=mesh(new THREE.SphereGeometry(1,32,20),black,head,0,3.685,-.025);hair.scale.set(.405,.225,.325);
+const fringe=mesh(new THREE.SphereGeometry(1,24,16),black,head,0,3.565,.205);fringe.scale.set(.335,.105,.145);
+// Swept-up textured quiff, with tapered sides like his familiar short fade haircut.
+for(let i=0;i<7;i++){const x=(i-3)*.092;const lock=mesh(new THREE.CapsuleGeometry(.047,.22,4,8),black,head,x,3.79-Math.abs(i-3)*.012,-.005);lock.rotation.z=-.32+(i-3)*.045;lock.rotation.x=-.18;}
+for(let i=0;i<5;i++){const x=(i-2)*.09;const lock=mesh(new THREE.CapsuleGeometry(.035,.12,3,7),black,head,x,3.69,.16);lock.rotation.z=-.38;}
 // Brows, eyes, eyelids and pupils, facing the front (+Z).
 for(const s of [-1,1]){
- const brow=mesh(new THREE.CapsuleGeometry(.035,.115,3,8),black,head,s*.145,3.49,.292);brow.rotation.z=s*.13;
- mesh(new THREE.SphereGeometry(.064,14,10),white,head,s*.145,3.405,.294).scale.set(1,.72,.42);
- mesh(new THREE.SphereGeometry(.031,12,10),mat(0x241a16),head,s*.145,3.405,.322).scale.set(1,1,.5);
- mesh(new THREE.SphereGeometry(.014,8,8),white,head,s*.153,3.416,.338);
+ const brow=mesh(new THREE.CapsuleGeometry(.043,.13,4,9),black,head,s*.155,3.505,.306);brow.rotation.z=s*.12;
+ mesh(new THREE.SphereGeometry(.060,16,12),white,head,s*.155,3.405,.305).scale.set(1.05,.62,.42);
+ mesh(new THREE.SphereGeometry(.029,12,10),mat(0x241a16),head,s*.155,3.405,.332).scale.set(1,1,.5);
+ mesh(new THREE.SphereGeometry(.012,8,8),white,head,s*.164,3.416,.347);
 }
 // Defined nose bridge, tip and nostrils.
-const bridge=mesh(new THREE.CapsuleGeometry(.045,.105,4,9),skinMat,head,0,3.34,.315);bridge.rotation.x=Math.PI/2;
-mesh(new THREE.SphereGeometry(.073,14,10),skinMat,head,0,3.285,.355).scale.set(1,.72,.8);
-for(const s of [-1,1])mesh(new THREE.SphereGeometry(.018,8,7),mat(0x754532),head,s*.045,3.275,.405);
+const bridge=mesh(new THREE.CapsuleGeometry(.052,.13,5,10),skinMat,head,0,3.34,.32);bridge.rotation.x=Math.PI/2;
+mesh(new THREE.SphereGeometry(.085,18,12),skinMat,head,0,3.275,.365).scale.set(1.05,.72,.88);
+for(const s of [-1,1])mesh(new THREE.SphereGeometry(.021,10,8),mat(0x754532),head,s*.052,3.265,.413);
 // Natural lips, smile line and subtle moustache/beard.
 mesh(new THREE.CapsuleGeometry(.022,.095,3,8),mat(0x39211c),head,0,3.205,.302).rotation.z=Math.PI/2;
-mesh(new THREE.SphereGeometry(.045,12,8),mat(0x7c3e34),head,0,3.185,.30).scale.set(1.8,.38,.5);
+mesh(new THREE.SphereGeometry(.05,14,10),mat(0x7c3e34),head,0,3.185,.315).scale.set(1.9,.42,.55);
 for(const s of [-1,1]){
- const moustache=mesh(new THREE.SphereGeometry(1,12,8),black2,head,s*.065,3.235,.31);moustache.scale.set(.075,.027,.025);
- const beard=mesh(new THREE.SphereGeometry(1,16,10),black2,head,s*.19,3.115,.20);beard.scale.set(.075,.12,.09);
+ const moustache=mesh(new THREE.SphereGeometry(1,16,10),black2,head,s*.072,3.235,.325);moustache.scale.set(.082,.032,.032);
+ const beard=mesh(new THREE.SphereGeometry(1,20,14),black2,head,s*.205,3.125,.225);beard.scale.set(.082,.135,.095);
 }
 const chinBeard=mesh(new THREE.SphereGeometry(1,16,10),black2,head,0,3.075,.23);chinBeard.scale.set(.16,.075,.07);
 // The runner travels toward -Z, so the face points down the road during gameplay.
