@@ -143,7 +143,7 @@ function chickenModel(){const g=new THREE.Group();const drum=mesh(new THREE.Caps
 function m47Model(){const g=new THREE.Group();mesh(new THREE.BoxGeometry(.72,.16,.19),mat(0x333b40,.5,.7),g,0,.05,0);mesh(new THREE.BoxGeometry(.28,.24,.17),mat(0x252b31,.5,.6),g,-.13,-.13,0);mesh(new THREE.BoxGeometry(.32,.1,.15),gold,g,.38,.06,0);mesh(new THREE.CylinderGeometry(.07,.07,.45,8),mat(0x22272b,.4,.6),g,.2,.05,0).rotation.z=Math.PI/2;g.rotation.y=-.35;return g}
 function obstacleModel(){const g=new THREE.Group();const type=Math.random();
 if(type<.2){mesh(new THREE.BoxGeometry(1.45,1.35,1.5),red,g,0,.68,0);mesh(new THREE.BoxGeometry(1.48,.18,1.53),white,g,0,.78,.78)}
-else if(type<.4){mesh(new THREE.BoxGeometry(1.45,1.05,2.1),blue,g,0,.58,0);for(let x of [-.45,.45])mesh(new THREE.BoxGeometry(.45,.35,.03),mat(0xaad6e8,.3),g,x,.77,1.07);for(let x of [-.48,.48])mesh(new THREE.CylinderGeometry(.2,.2,.12,12),mat(0x15191d),g,x,.22,.7).rotation.x=Math.PI/2)}
+else if(type<.4){mesh(new THREE.BoxGeometry(1.45,1.05,2.1),blue,g,0,.58,0);for(let x of [-.45,.45])mesh(new THREE.BoxGeometry(.45,.35,.03),mat(0xaad6e8,.3),g,x,.77,1.07);for(let x of [-.48,.48])mesh(new THREE.CylinderGeometry(.2,.2,.12,12),mat(0x15191d),g,x,.22,.7).rotation.x=Math.PI/2}
 else if(type<.6){mesh(new THREE.ConeGeometry(.75,1.55,4),gold,g,0,.78,0);mesh(new THREE.CylinderGeometry(.78,.78,.14,12),red,g,0,.08,0)}
 else if(type<.78){mesh(new THREE.BoxGeometry(1.7,.16,.18),red,g,0,1.15,0);for(let x of [-.65,.65])mesh(new THREE.CylinderGeometry(.07,.09,1.15,8),white,g,x,.55,0);mesh(new THREE.BoxGeometry(1.65,.12,.2),white,g,0,.72,0)}
 else if(type<.9){mesh(new THREE.BoxGeometry(1.25,.28,1.4),mat(0x4b4038),g,0,.12,0);mesh(new THREE.BoxGeometry(1.35,.12,1.5),mat(0x1a1c20),g,0,.28,0)}
